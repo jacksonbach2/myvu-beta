@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Calado</title>
+<script>
+// calado.fit/join/ABC123 → the invite page with the code.
+var m = location.pathname.match(/^\/join\/([A-Za-z0-9]{4,12})\/?$/);
+if (m) location.replace("/join?code=" + m[1].toUpperCase());
+</script>
+<style>html{color-scheme:dark;background:#0e1825;color:#edf5ff;font:17px/1.62 system-ui}main{max-width:32rem;margin:auto;padding:4rem 1.2rem}a{color:#99e4da}</style></head>
+<body><main><h1>Page not found</h1><p><a href="/">Go to Calado</a></p></main></body></html>

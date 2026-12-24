@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["DP54588SGM.com.myvu.arnld"],
+        "components": [
+          { "/": "/join/*", "comment": "Squad invites" },
+          { "/": "/join", "?": { "code": "?*" }, "comment": "Squad invites (query form)" }
+        ]
+      }
+    ]
+  }
+}
