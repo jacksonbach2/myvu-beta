@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Join a squad on Arnld</title>
+<style>html{color-scheme:dark;background:#0e1825;color:#edf5ff;font:17px/1.62 system-ui}main{max-width:32rem;margin:auto;padding:3rem 1.2rem 5rem}small{color:#99e4da}h1{font-size:clamp(2rem,8vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.4rem 0 1rem}p{margin:.5rem 0;color:#cedbec}a{color:#99e4da}.code{font:700 2rem/1 ui-monospace,monospace;letter-spacing:.18em;background:#16263a;border:1px solid #38516b;border-radius:14px;padding:1rem;text-align:center;margin:1.2rem 0}.btn{display:block;text-align:center;background:#FF713D;color:#0e1825;font-weight:700;text-decoration:none;border-radius:14px;padding:.95rem;margin:1rem 0}.btn.alt{background:transparent;color:#edf5ff;border:1px solid #38516b}ol{color:#cedbec;padding-left:1.2rem}[hidden]{display:none}</style></head>
+<body><main>
+<small>Arnld · MYVU, Inc.</small>
+<h1 id="title">You're invited to a squad</h1>
+<div id="ok">
+  <p>Your invite code:</p>
+  <div class="code" id="code"></div>
+  <a class="btn" id="open" href="#">Open in Arnld</a>
+  <a class="btn alt" id="copy" href="#">Copy code</a>
+  <p><b>Don't have Arnld yet?</b> It's in beta on Apple TestFlight.</p>
+  <ol>
+    <li>Ask the person who invited you for the TestFlight invite and install Arnld.</li>
+    <li>Sign up, then go to Squad → Join and enter the code above.</li>
+  </ol>
+</div>
+<p id="bad" hidden>This invite link is incomplete. Ask the person who sent it for their squad's code.</p>
+<p><small><a href="privacy">Privacy</a> · <a href="terms">Terms</a></small></p>
+</main>
+<script>
+(function () {
+  var raw = new URLSearchParams(location.search).get("code") || "";
+  var code = raw.trim().toUpperCase();
+  if (!/^[A-Z0-9]{4,12}$/.test(code)) {
+    document.getElementById("ok").hidden = true;
+    document.getElementById("bad").hidden = false;
+    document.getElementById("title").textContent = "Join a squad on Arnld";
+    return;
+  }
+  var app = "com.myvu.arnld://join?code=" + encodeURIComponent(code);
+  document.getElementById("code").textContent = code;
+  document.getElementById("open").href = app;
+  document.getElementById("copy").addEventListener("click", function (e) {
+    e.preventDefault();
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { e.target.textContent = "Copied"; });
+  });
+  setTimeout(function () { location.href = app; }, 400);
+})();
+</script>
+</body></html>
